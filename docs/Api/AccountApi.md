@@ -2,7 +2,7 @@
 
 Account profile, balance
 
-All URIs are relative to https://api.payzu.processamento.com/v1, except if the operation defines another base path.
+All URIs are relative to https://api.pix.payzu.com.br/v1, except if the operation defines another base path.
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
@@ -18,7 +18,7 @@ getUser(): \PayZu\Pix\Model\GetUser200Response
 
 Account Info
 
-Account profile, permissions, limits and fee rules.
+Account profile, limits and fee rules.
 
 ### Example
 
