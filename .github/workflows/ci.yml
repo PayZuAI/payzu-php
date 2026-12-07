@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  php:
+    name: Validar SDK PHP
+    runs-on: payzu-linux-repository
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Preparar PHP e Composer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends composer php-cli php-curl php-mbstring php-xml unzip
+
+      - run: composer validate --strict
+      - run: composer install --no-interaction --no-progress --no-plugins --no-scripts
+      - run: find lib -name '*.php' -print0 | xargs -0 -r -n1 php -l > /dev/null
