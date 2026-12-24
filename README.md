@@ -36,7 +36,7 @@ echo $charge->getId(), ' ', $charge->getQrCodeText(), PHP_EOL;
 
 Cada pedido tem o seu `client_reference`. Para repetir uma chamada que caiu, mande o mesmo valor.
 
-Em produção, retire o `setHost` e use um token de produção.
+Em produção, troque o endereço por `https://api.pix.payzu.com.br/v1` e use um token de produção.
 
 ## Mais
 
