@@ -14,7 +14,7 @@ PHP 8.1 ou mais novo.
 
 ## Primeira cobrança
 
-Gere o token em [Desenvolvedores › Credenciais](https://web.payzu.com.br/developers/credentials), com **Sandbox** selecionado.
+Gere o token em [Desenvolvedores › Credenciais](https://web.payzu.com.br/developers/credentials), com **Sandbox** selecionado, e guarde-o na variável de ambiente `PAYZU_TOKEN`.
 
 ```php
 <?php
@@ -33,6 +33,8 @@ $charge = $pix->postPix(new PostPixRequest(['amount' => 10, 'client_reference' =
 
 echo $charge->getId(), ' ', $charge->getQrCodeText(), PHP_EOL;
 ```
+
+Cada pedido tem o seu `client_reference`. Para repetir uma chamada que caiu, mande o mesmo valor.
 
 Em produção, retire o `setHost` e use um token de produção.
 
